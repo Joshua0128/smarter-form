@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>MBTI 性格測驗 Demo</title>
     <link rel="stylesheet" href="style.css">
+    <script type="module" src="webllm-init.js"></script>
 </head>
 <body>
     <div class="container">
@@ -95,6 +96,19 @@
             <div class="result-type" id="result-type"></div>
             <div class="result-description" id="result-description"></div>
             <button class="reset-btn" onclick="resetForm()">重新測驗</button>
+        </div>
+    </div>
+
+    <div id="llm-status" class="llm-status">
+        <div class="status-content">
+            <div class="status-indicator" id="status-indicator"></div>
+            <div class="progress-info">
+                <span id="status-text">初始化中...</span>
+                <div class="progress-bar" id="progress-bar">
+                    <div class="progress-fill" id="progress-fill"></div>
+                </div>
+                <span id="progress-percent">0%</span>
+            </div>
         </div>
     </div>
 

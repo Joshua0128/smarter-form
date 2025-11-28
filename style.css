@@ -191,3 +191,105 @@ h1 {
         padding: 15px;
     }
 }
+
+/* WebLLM 狀態指示器 */
+.llm-status {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background: white;
+    border-radius: 12px;
+    padding: 15px 20px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    z-index: 1000;
+    min-width: 250px;
+    transition: all 0.3s ease;
+}
+
+.llm-status.minimized {
+    min-width: auto;
+    padding: 10px 15px;
+}
+
+.llm-status.minimized .progress-info {
+    display: none;
+}
+
+.status-content {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.status-indicator {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: #ffc107;
+    animation: pulse 1.5s infinite;
+    flex-shrink: 0;
+}
+
+.status-indicator.ready {
+    background: #4caf50;
+    animation: none;
+}
+
+.status-indicator.error {
+    background: #f44336;
+    animation: none;
+}
+
+@keyframes pulse {
+    0%, 100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.5;
+    }
+}
+
+.progress-info {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+#status-text {
+    font-size: 0.9em;
+    color: #333;
+    font-weight: 500;
+}
+
+.progress-bar {
+    width: 100%;
+    height: 6px;
+    background: #e0e0e0;
+    border-radius: 3px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #667eea, #764ba2);
+    width: 0%;
+    transition: width 0.3s ease;
+    border-radius: 3px;
+}
+
+#progress-percent {
+    font-size: 0.8em;
+    color: #666;
+    text-align: right;
+}
+
+/* 響應式設計 */
+@media (max-width: 600px) {
+    .llm-status {
+        top: 10px;
+        right: 10px;
+        min-width: 200px;
+        padding: 12px 15px;
+    }
+}

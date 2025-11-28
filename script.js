@@ -1,3 +1,23 @@
+async function useLLM(prompt) {
+    if (!window.llmEngine) {
+        console.warn('LLM 尚未初始化');
+        return null;
+    }
+
+    try {
+        const response = await window.llmEngine.chat.completions.create({
+            messages: [{ role: "user", content: prompt }],
+            temperature: 0.7,
+            max_tokens: 500
+        });
+
+        return response.choices[0].message.content;
+    } catch (error) {
+        console.error('LLM 調用失敗:', error);
+        return null;
+    }
+}
+
 const mbtiDescriptions = {
     'ESTJ': '執行者 - 務實、有條理、注重效率的領導者',
     'ESTP': '創業者 - 精力充沛、善於應對挑戰的實幹家',
