@@ -14,7 +14,10 @@
 
         <form id="mbti-form">
             <div class="question">
-                <h3>1. 在聚會中，你通常會：</h3>
+                <div class="question-header">
+                    <h3>1. 在聚會中，你通常會：</h3>
+                    <button class="ask-btn" data-question="1" title="詢問這題的意思">💭</button>
+                </div>
                 <div class="scale-labels">
                     <span>與少數幾個人深入交談</span>
                     <span>主動與很多人交談</span>
@@ -29,7 +32,10 @@
             </div>
 
             <div class="question">
-                <h3>2. 你更傾向於：</h3>
+                <div class="question-header">
+                    <h3>2. 你更傾向於：</h3>
+                    <button class="ask-btn" data-question="2" title="詢問這題的意思">💭</button>
+                </div>
                 <div class="scale-labels">
                     <span>關注具體的事實和細節</span>
                     <span>關注整體概念和未來可能性</span>
@@ -44,7 +50,10 @@
             </div>
 
             <div class="question">
-                <h3>3. 做決定時，你更看重：</h3>
+                <div class="question-header">
+                    <h3>3. 做決定時，你更看重：</h3>
+                    <button class="ask-btn" data-question="3" title="詢問這題的意思">💭</button>
+                </div>
                 <div class="scale-labels">
                     <span>個人價值觀和他人感受</span>
                     <span>邏輯分析和客觀標準</span>
@@ -59,7 +68,10 @@
             </div>
 
             <div class="question">
-                <h3>4. 你的生活方式更傾向於：</h3>
+                <div class="question-header">
+                    <h3>4. 你的生活方式更傾向於：</h3>
+                    <button class="ask-btn" data-question="4" title="詢問這題的意思">💭</button>
+                </div>
                 <div class="scale-labels">
                     <span>靈活自發，保持開放選擇</span>
                     <span>有計畫、有條理</span>
@@ -74,7 +86,10 @@
             </div>
 
             <div class="question">
-                <h3>5. 學習新知識時，你更喜歡：</h3>
+                <div class="question-header">
+                    <h3>5. 學習新知識時，你更喜歡：</h3>
+                    <button class="ask-btn" data-question="5" title="詢問這題的意思">💭</button>
+                </div>
                 <div class="scale-labels">
                     <span>透過實踐和具體例子</span>
                     <span>透過理論和抽象概念</span>
@@ -112,6 +127,47 @@
         </div>
     </div>
 
+    <!-- 助手按鈕 -->
+    <button id="assistant-toggle" class="assistant-toggle" title="詢問助手">
+        <span class="assistant-icon">🤖</span>
+        <span class="assistant-text">小測</span>
+    </button>
+
+    <!-- 對話框 -->
+    <div id="chat-box" class="chat-box hidden">
+        <div class="chat-header">
+            <div class="chat-title">
+                <span class="chat-icon">🤖</span>
+                <span>小測助手</span>
+            </div>
+            <button class="chat-close" id="chat-close">✕</button>
+        </div>
+        <div class="chat-messages" id="chat-messages">
+            <div class="message assistant-message">
+                <div class="message-avatar">🤖</div>
+                <div class="message-content">
+                    你好！我是小測，你的 MBTI 測驗助手。有任何問題都可以問我喔！💬
+                </div>
+            </div>
+        </div>
+        <div class="chat-input-area">
+            <input
+                type="text"
+                id="chat-input"
+                class="chat-input"
+                placeholder="輸入你的問題..."
+                autocomplete="off"
+            />
+            <button id="chat-send" class="chat-send">
+                <span>➤</span>
+            </button>
+        </div>
+        <div class="chat-loading hidden" id="chat-loading">
+            <span class="loading-dots">思考中</span>
+        </div>
+    </div>
+
     <script src="script.js"></script>
+    <script src="chat-assistant.js"></script>
 </body>
 </html>
