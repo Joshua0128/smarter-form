@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MBTI 性格測驗 Demo</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>MBTI 性格測驗</h1>
+        <p class="subtitle">回答以下5個問題，了解你的性格類型</p>
+
+        <form id="mbti-form">
+            <div class="question">
+                <h3>1. 在聚會中，你通常會：</h3>
+                <div class="scale-labels">
+                    <span>與少數幾個人深入交談</span>
+                    <span>主動與很多人交談</span>
+                </div>
+                <div class="scale">
+                    <label><input type="radio" name="q1" value="1" required><span>1</span></label>
+                    <label><input type="radio" name="q1" value="2"><span>2</span></label>
+                    <label><input type="radio" name="q1" value="3"><span>3</span></label>
+                    <label><input type="radio" name="q1" value="4"><span>4</span></label>
+                    <label><input type="radio" name="q1" value="5"><span>5</span></label>
+                </div>
+            </div>
+
+            <div class="question">
+                <h3>2. 你更傾向於：</h3>
+                <div class="scale-labels">
+                    <span>關注具體的事實和細節</span>
+                    <span>關注整體概念和未來可能性</span>
+                </div>
+                <div class="scale">
+                    <label><input type="radio" name="q2" value="1" required><span>1</span></label>
+                    <label><input type="radio" name="q2" value="2"><span>2</span></label>
+                    <label><input type="radio" name="q2" value="3"><span>3</span></label>
+                    <label><input type="radio" name="q2" value="4"><span>4</span></label>
+                    <label><input type="radio" name="q2" value="5"><span>5</span></label>
+                </div>
+            </div>
+
+            <div class="question">
+                <h3>3. 做決定時，你更看重：</h3>
+                <div class="scale-labels">
+                    <span>個人價值觀和他人感受</span>
+                    <span>邏輯分析和客觀標準</span>
+                </div>
+                <div class="scale">
+                    <label><input type="radio" name="q3" value="1" required><span>1</span></label>
+                    <label><input type="radio" name="q3" value="2"><span>2</span></label>
+                    <label><input type="radio" name="q3" value="3"><span>3</span></label>
+                    <label><input type="radio" name="q3" value="4"><span>4</span></label>
+                    <label><input type="radio" name="q3" value="5"><span>5</span></label>
+                </div>
+            </div>
+
+            <div class="question">
+                <h3>4. 你的生活方式更傾向於：</h3>
+                <div class="scale-labels">
+                    <span>靈活自發，保持開放選擇</span>
+                    <span>有計畫、有條理</span>
+                </div>
+                <div class="scale">
+                    <label><input type="radio" name="q4" value="1" required><span>1</span></label>
+                    <label><input type="radio" name="q4" value="2"><span>2</span></label>
+                    <label><input type="radio" name="q4" value="3"><span>3</span></label>
+                    <label><input type="radio" name="q4" value="4"><span>4</span></label>
+                    <label><input type="radio" name="q4" value="5"><span>5</span></label>
+                </div>
+            </div>
+
+            <div class="question">
+                <h3>5. 學習新知識時，你更喜歡：</h3>
+                <div class="scale-labels">
+                    <span>透過實踐和具體例子</span>
+                    <span>透過理論和抽象概念</span>
+                </div>
+                <div class="scale">
+                    <label><input type="radio" name="q5" value="1" required><span>1</span></label>
+                    <label><input type="radio" name="q5" value="2"><span>2</span></label>
+                    <label><input type="radio" name="q5" value="3"><span>3</span></label>
+                    <label><input type="radio" name="q5" value="4"><span>4</span></label>
+                    <label><input type="radio" name="q5" value="5"><span>5</span></label>
+                </div>
+            </div>
+
+            <button type="submit" class="submit-btn">查看結果</button>
+        </form>
+
+        <div id="result" class="result hidden">
+            <h2>你的 MBTI 類型傾向：</h2>
+            <div class="result-type" id="result-type"></div>
+            <div class="result-description" id="result-description"></div>
+            <button class="reset-btn" onclick="resetForm()">重新測驗</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
